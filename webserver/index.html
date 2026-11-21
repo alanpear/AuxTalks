@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<link rel="stylesheet" href="styles.css">
+	<!-- <link rel="stylesheet" href="styles.css"> -->
 	<title>Register</title>
+	<html lang="en">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
 	<script>
 		//function for when registration is submitted
 		function sendRegister(event)
@@ -62,9 +69,37 @@
 	</head>
 
 	<body>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 		<h2>Register</h2>
-		
+
 		//Form for user input
+		<form onsubmit="sendRegister(event)">
+			<div class="mb-3">
+				<label for="first_name" class="form-label">First Name</label>
+				<input type="text" class="form-control" id="first_name" required>
+			</div>
+			<div class="mb-3">
+				<label for="last_name" class="form-label">Last Name</label>
+				<input type="text" class="form-control" id="last_name" required>
+			</div>
+			<div class="mb-3">
+				<label for="last_name" class="form-label">Email</label>
+				<input type="text" class="form-control" id="email" required>
+			</div>
+			<div class="mb-3">
+				<label for="uname" class="form-label">Username</label>
+				<input type="password" class="form-control" id="uname" required>
+			</div>
+			<div class="mb-3">
+				<label for="password" class="form-label">Password</label>
+				<input type="password" class="form-control" id="password" required>
+			</div>
+			<button type="submit" class="btn btn-primary">Submit</button>
+			<p>Already have an account? <a href="login.html">Login here</a></p>
+		</form>
+
+
+		<!--
 		<form onsubmit="sendRegister(event)">
 			<label>First Name</label>
 			<input type="text" id="first_name" required><br><br>
@@ -84,8 +119,10 @@
 			<button type="submit">Submit</button>
 
 		</form>
+		-->
+
 		<p id="response"></p>
-		<p>Already have an account? <a href="login.html">Login here</a></p>
+
 	</body>
 </html>
 
