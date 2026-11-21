@@ -6,9 +6,6 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 	
     <title>AuxTalks - View Album</title>
-<<<<<<< HEAD
-    <link rel="stylesheet" href="styles.css">
-=======
     <style>
         /* styles.css centers every form at 300px with a big margin; keep this one in the page flow */
         .review-form {
@@ -31,29 +28,11 @@
         .review-card small { color: #777; margin-left: 8px; }
         .review-card p { margin: 6px 0 0; white-space: pre-wrap; }
     </style>
->>>>>>> webserver
 </head>
 
 <body>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     <!-- Navbar -->
-	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <a class="navbar-brand" href="#">AuxTalks</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
-                        <span class="navbar-toggler-icon"></span>
-                </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                        <a class="nav-item nav-link" href="home.html">Home </a>
-                        <a class="nav-item nav-link" href="search.html">Search</a>
-                        <a class="nav-item nav-link" href="profile.html">Profile</a>
-                        <a class="nav-item nav-link" href="discussions.html">Discussions</a>
-                </div>
-        </div>
-        </nav>
-
-
-
     <p><a href="search.html">&larr; Back to Search</a></p>
 
     <div class="container">
@@ -66,7 +45,7 @@
                 <div class="collection-box">
                     <h3>Add to My Collection</h3>
                     <label for="conditionGrade">Media Condition:</label>
-                    <select class="form-select" id="conditionGrade">
+                    <select id="conditionGrade">
                         <option value="M">Mint</option>
                         <option value="NM">Near Mint</option>
                         <option value="VG+">Very Good +</option>
@@ -78,7 +57,7 @@
                     </select>
 
                     <label for="sleeveCondition">Sleeve condition:</label>
-                    <select class="form-select" id="sleeveCondition">
+                    <select id="sleeveCondition">
                          <option value="M">Mint</option>
                         <option value="NM">Near Mint</option>
                         <option value="VG+">Very Good +</option>
@@ -92,7 +71,7 @@
                     <label for="collectionNotes">Notes:</label>
                     <input type="text" id="collectionNotes" maxLength="255" placeholder="e.g. first pressing, signed copy">
                     
-                    <button class="btn" id="buttonCollection">Add to Collection</button>
+                    <button id="buttonCollection">Add to Collection</button>
                 </div>
 
             <p id="collectionMsg"></p>
@@ -117,7 +96,7 @@
             <form id="reviewForm" class="review-form">
                 <h3>Write a Review</h3>
                 <label for="rating">Rating:</label>
-                <select class="form-select" id="rating">
+                <select id="rating">
                     <option value="5.0">5.0 ⭐⭐⭐⭐⭐</option>
                     <option value="4.0" selected>4.0 ⭐⭐⭐⭐</option>
                     <option value="3.0">3.0 ⭐⭐⭐</option>
@@ -126,7 +105,7 @@
                 </select>
 
                 <label for="reviewFormat">Format Reviewed:</label>
-                <select class="form-select" id="reviewFormat">
+                <select id="reviewFormat">
                     <option value="Vinyl">Vinyl</option>
                     <option value="CD">CD</option>
                     <option value="Cassette">Cassette</option>
@@ -136,7 +115,7 @@
                 <label for="reviewText">Review:</label>
                 <textarea id="reviewText" rows="5" placeholder="What did you think of the production, tracks, and packaging?" required></textarea>
 
-                <button class="btn" type="submit">Post Review</button>
+                <button type="submit">Post Review</button>
                 <p id="reviewStatus"></p>
             </form>
 
