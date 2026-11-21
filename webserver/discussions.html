@@ -1,35 +1,9 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <title>AuxTalks - Discussions</title>
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .page { max-width: 800px; margin: 0 auto; padding: 0 12px; }
-        .category-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-        .category-tabs button { width: auto; padding: 6px 12px; cursor: pointer; }
-        .category-tabs button.active { background: #333; color: white; border-color: #333; }
-        .thread-card {
-            background: white;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-        }
-        .thread-card h3 { margin: 0 0 4px; }
-        .thread-card .meta { color: #666; font-size: 0.9em; margin: 2px 0; }
-        .new-thread {
-            width: auto;
-            margin: 12px 0 20px;
-            display: none;
-        }
-        .new-thread label { display: block; margin-top: 8px; font-weight: bold; }
-        .new-thread select,
-        .new-thread textarea { width: 100%; padding: 6px; box-sizing: border-box; margin-top: 4px; }
-        .new-thread button { margin-top: 10px; }
-        #toggleNew { width: auto; padding: 8px 16px; }
-    </style>
 </head>
 
 <body>
@@ -51,22 +25,22 @@
     <div class="page">
         <h1>Discussions</h1>
 
-        <button id="toggleNew">+ Start a Discussion</button>
+        <button class="btn" id="toggleNew">+ Start a Discussion</button>
 
         <form id="newThreadForm" class="new-thread">
             <h3>Start a Discussion</h3>
             <p id="albumLink" class="meta"></p>
 
-            <label for="newCategory">Category:</label>
-            <select id="newCategory" required></select>
+            <label for="newCategory" class="form-label">Category:</label>
+            <select id="newCategory" class="form-select" required></select>
 
-            <label for="newTitle">Title:</label>
-            <input type="text" id="newTitle" maxlength="255" required placeholder="What do you want to talk about?">
+            <label for="newTitle" class="form-label">Title:</label>
+            <input type="text" class="form-control" id="newTitle" maxlength="255" required placeholder="What do you want to talk about?">
 
-            <label for="newBody">First post:</label>
-            <textarea id="newBody" rows="5" required placeholder="Share your thoughts..."></textarea>
+            <label for="newBody" class="form-label"Body>First post:</label>
+            <textarea id="newBody" class="form-control" rows="5" required placeholder="Share your thoughts..."></textarea>
 
-            <button type="submit">Post Discussion</button>
+            <button class="btn" type="submit">Post Discussion</button>
             <p id="newStatus"></p>
         </form>
 

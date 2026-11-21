@@ -8,6 +8,23 @@
 
 <body>
     <!-- Navbar -->
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <a class="navbar-brand" href="#">AuxTalks</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
+                        <span class="navbar-toggler-icon"></span>
+                </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                        <a class="nav-item nav-link" href="home.html">Home </a>
+                        <a class="nav-item nav-link" href="search.html">Search</a>
+                        <a class="nav-item nav-link" href="profile.html">Profile</a>
+                        <a class="nav-item nav-link" href="discussions.html">Discussions</a>
+                </div>
+        </div>
+        </nav>
+
+
+
     <p><a href="search.html">&larr; Back to Search</a></p>
 
     <div class="container">
@@ -20,7 +37,7 @@
                 <div class="collection-box">
                     <h3>Add to My Collection</h3>
                     <label for="conditionGrade">Media Condition:</label>
-                    <select id="conditionGrade">
+                    <select class="form-select" id="conditionGrade">
                         <option value="M">Mint</option>
                         <option value="NM">Near Mint</option>
                         <option value="VG+">Very Good +</option>
@@ -32,7 +49,7 @@
                     </select>
 
                     <label for="sleeveCondition">Sleeve condition:</label>
-                    <select id="sleeveCondition">
+                    <select class="form-select" id="sleeveCondition">
                          <option value="M">Mint</option>
                         <option value="NM">Near Mint</option>
                         <option value="VG+">Very Good +</option>
@@ -46,7 +63,7 @@
                     <label for="collectionNotes">Notes:</label>
                     <input type="text" id="collectionNotes" maxLength="255" placeholder="e.g. first pressing, signed copy">
                     
-                    <button id="buttonCollection">Add to Collection</button>
+                    <button class="btn" id="buttonCollection">Add to Collection</button>
                 </div>
 
             <p id="collectionMsg"></p>
@@ -71,7 +88,7 @@
             <form id="reviewForm" class="review-form">
                 <h3>Write a Review</h3>
                 <label for="rating">Rating:</label>
-                <select id="rating">
+                <select class="form-select" id="rating">
                     <option value="5.0">5.0 ⭐⭐⭐⭐⭐</option>
                     <option value="4.0" selected>4.0 ⭐⭐⭐⭐</option>
                     <option value="3.0">3.0 ⭐⭐⭐</option>
@@ -80,7 +97,7 @@
                 </select>
 
                 <label for="reviewFormat">Format Reviewed:</label>
-                <select id="reviewFormat">
+                <select class="form-select" id="reviewFormat">
                     <option value="Vinyl">Vinyl</option>
                     <option value="CD">CD</option>
                     <option value="Cassette">Cassette</option>
@@ -90,7 +107,7 @@
                 <label for="reviewText">Review:</label>
                 <textarea id="reviewText" rows="5" placeholder="What did you think of the production, tracks, and packaging?" required></textarea>
 
-                <button type="submit">Post Review</button>
+                <button class="btn" type="submit">Post Review</button>
                 <p id="reviewStatus"></p>
             </form>
 
