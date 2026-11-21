@@ -22,7 +22,7 @@ if (!isset($_SESSION["sessionKey"]))
     exit();
 }
 
-// Create RabbitMQ request
+//Create RabbitMQ request
 $request = [
     "type" => "get_collection",
     "sessionKey" => $_SESSION["sessionKey"],
@@ -31,16 +31,16 @@ $request = [
 
 try
 {
-    // Connect to Database VM through RabbitMQ
+    //Connect to Database VM through RabbitMQ
     $client = new rabbitMQClient(
         "testRabbitMQ.ini",
         "testServer"
     );
 
-    // Send request to Database VM
+    //Send request to Database VM
     $response = $client->send_request($request);
 
-    // Check response
+    //Check response
     if (!is_array($response))
     {
         http_response_code(502);
@@ -53,7 +53,7 @@ try
         exit();
     }
 
-    // Return database response to JavaScript
+    //Return database response to JavaScript
     echo json_encode($response);
 }
 catch (Throwable $e)

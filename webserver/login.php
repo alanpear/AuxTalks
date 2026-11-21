@@ -28,11 +28,11 @@ if ($request['type'] === 'logout') {
         $request['sessionKey'] = $_SESSION['sessionKey'];
     }
 
-    // Tell Database VM delete the session record
+    //Tell Database VM delete the session record
     $client = new rabbitMQClient("testRabbitMQ.ini", "testServer");
     $response = $client->send_request($request);
 
-    // Destroy local PHP session
+    //Destroy local PHP session
     $_SESSION = array();
     if (ini_get("session.use_cookies")) {
         $params = session_get_cookie_params();
