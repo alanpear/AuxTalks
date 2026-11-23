@@ -3,3 +3,10 @@
 !.env.example
 *.ini
 
+*.tar.gz
+*.zip
+/tmp/
+bundles/
+staging/
+vendor/
+
