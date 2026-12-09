@@ -8,8 +8,6 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 	
 	<script>
-
-
 		//Function used to log the user out
 		function logout() {
 			console.log("function successfully called");
@@ -99,10 +97,10 @@
 					"<p>Because you added <a href=\"album.html?id=" + encodeURIComponent(based.discogs_release_id) + "\">" +
 						escapeHtml(based.title) + "</a> by " + escapeHtml(based.artist) + ":</p>" +
 					"<h4><a href=\"album.html?id=" + encodeURIComponent(s.discogs_release_id) + "\">" + escapeHtml(s.title) + "</a></h4>" +
-					"<p>" + escapeHtml(s.artist) + (s.release_year ? " (" + escapeHtml(s.release_year) + ")" : "") + "</p>" +
-					"<p>Shared with your album:</p>" +
-					"<ul><li>" + reasons.map(escapeHtml).join("</li><li>") + "</li></ul>" +
-					"<button type=\"button\" onclick=\"window.location.href='album.html?id=" + encodeURIComponent(s.discogs_release_id) + "'\">View Album</button>";
+						"<p>" + escapeHtml(s.artist) + (s.release_year ? " (" + escapeHtml(s.release_year) + ")" : "") + "</p>" +
+						"<p>Shared with your album:</p>" +
+						"<ul><li>" + reasons.map(escapeHtml).join("</li><li>") + "</li></ul>" +
+					"<button type=\"button\" class=\"btn\" onclick=\"window.location.href='album.html?id=" + encodeURIComponent(s.discogs_release_id) + "'\">View Album</button>";
 			};
 
 			request.send();
@@ -117,18 +115,22 @@
 <body>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <a class="navbar-brand" href="#">AuxTalks</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
-                        <span class="navbar-toggler-icon"></span>
-                </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                        <a class="nav-item nav-link active" href="home.html">Home <span class="sr-only">(current)</span></a>
-                        <a class="nav-item nav-link" href="search.html">Search</a>
-                        <a class="nav-item nav-link" href="profile.html">Profile</a>
-                        <a class="nav-item nav-link" href="discussions.html">Discussions</a>
-                </div>
-        </div>
+                <div class="container-fluid">
+			<a class="navbar-brand" href="#">
+				<img src="images/AuxTalksLogo.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">AuxTalks
+			</a>
+	        	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
+	                	<span class="navbar-toggler-icon"></span>
+	        	</button>
+		        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+		                <div class="navbar-nav">
+		                        <a class="nav-item nav-link active" href="home.html">Home</a>
+		                        <a class="nav-item nav-link" href="search.html">Search</a>
+		                        <a class="nav-item nav-link" href="profile.html">Profile</a>
+		                        <a class="nav-item nav-link" href="discussions.html">Discussions</a>
+		                </div>
+	        	</div>
+		</div>
         </nav>
 
 	<a>Home</a>

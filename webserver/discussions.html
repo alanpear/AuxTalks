@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+.f<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
@@ -35,33 +35,48 @@
 
 <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-    <nav class="navbar">
-        <a href="home.html">Home</a>
-        <a href="search.html">Search</a>
-        <a href="discussions.html">Discussions</a>
-        <a href="profile.html">Profile</a>
-    </nav>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container-fluid">
+                        <a class="navbar-brand" href="#">
+                                <img src="images/AuxTalksLogo.png" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">AuxTalks
+                        </a>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
+                                <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                                <div class="navbar-nav">
+                                        <a class="nav-item nav-link" href="home.html">Home</a>
+                                        <a class="nav-item nav-link" href="search.html">Search</a>
+                                        <a class="nav-item nav-link" href="profile.html">Profile</a>
+                                        <a class="nav-item nav-link active" href="discussions.html">Discussions</a>
+                                </div>
+                        </div>
+                </div>
+        </nav>
 
     <div class="page">
+
         <h1>Discussions</h1>
 
-        <button id="toggleNew">+ Start a Discussion</button>
+        <button class="btn" id="toggleNew">+ Start a Discussion</button>
 
         <form id="newThreadForm" class="new-thread">
-            <h3>Start a Discussion</h3>
-            <p id="albumLink" class="meta"></p>
+		<div class="mb-3">
+	            <h3>Start a Discussion</h3>
+	            <p id="albumLink" class="meta"></p>
 
-            <label for="newCategory">Category:</label>
-            <select id="newCategory" required></select>
+	            <label for="newCategory">Category:</label>
+	            <select id="newCategory" required></select>
 
-            <label for="newTitle">Title:</label>
-            <input type="text" id="newTitle" maxlength="255" required placeholder="What do you want to talk about?">
+	            <label for="newTitle">Title:</label>
+	            <input type="text" id="newTitle" maxlength="255" required placeholder="What do you want to talk about?">
 
-            <label for="newBody">First post:</label>
-            <textarea id="newBody" rows="5" required placeholder="Share your thoughts..."></textarea>
+	            <label for="newBody">First post:</label>
+	            <textarea id="newBody" rows="5" required placeholder="Share your thoughts..."></textarea>
 
-            <button type="submit">Post Discussion</button>
-            <p id="newStatus"></p>
+	            <button type="submit">Post Discussion</button>
+	            <p id="newStatus"></p>
+		</div>
         </form>
 
         <div id="categoryTabs" class="category-tabs"></div>
