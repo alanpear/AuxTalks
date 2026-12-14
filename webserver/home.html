@@ -3,13 +3,10 @@
 
 <head>
 	<title>AuxTalks Home</title>
-	<link rel="stylesheet" href="styles.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 	
 	<script>
-
-
 		//Function used to log the user out
 		function logout() {
 			console.log("function successfully called");
@@ -88,21 +85,47 @@
 					return;
 				}
 
+				var PLACEHOLDER = "assets/Logo.png";
+
 				//Hierarchy: style, genre, year
-				var reasons = [];
-				if (s.shared_styles && s.shared_styles.length) reasons.push("Style: " + s.shared_styles.join(", "));
-				if (s.shared_genres && s.shared_genres.length) reasons.push("Genre: " + s.shared_genres.join(", "));
-				if (s.year_match) reasons.push("Released within 3 years of it (" + s.release_year + ")");
+				var badges = "";
+				(s.shared_styles || []).forEach(function (style) {
+					badges += '<span class="badge text-bg-dark me-1 mb-1">Style: ' + escapeHtml(style) + '</span>';
+				});
+				(s.shared_genres || []).forEach(function (genre) {
+					badges += '<span class="badge text-bg-dark me-1 mb-1">Genre: ' + escapeHtml(genre) + '</span>';
+				});
+				if (s.year_match) {
+					badges += '<span class="badge text-bg-dark me-1 mb-1">Released within 3 years of (' + escapeHtml(s.release_year) + ')</span>';
+				}
 
 				var based = s.based_on || {};
 				box.innerHTML =
-					"<p>Because you added <a href=\"album.html?id=" + encodeURIComponent(based.discogs_release_id) + "\">" +
-						escapeHtml(based.title) + "</a> by " + escapeHtml(based.artist) + ":</p>" +
-					"<h4><a href=\"album.html?id=" + encodeURIComponent(s.discogs_release_id) + "\">" + escapeHtml(s.title) + "</a></h4>" +
-					"<p>" + escapeHtml(s.artist) + (s.release_year ? " (" + escapeHtml(s.release_year) + ")" : "") + "</p>" +
-					"<p>Shared with your album:</p>" +
-					"<ul><li>" + reasons.map(escapeHtml).join("</li><li>") + "</li></ul>" +
-					"<button type=\"button\" onclick=\"window.location.href='album.html?id=" + encodeURIComponent(s.discogs_release_id) + "'\">View Album</button>";
+					'<div class="card shadow-sm overflow-hidden">' +
+						'<div class="card-header text-body-primary">' +
+							'Because you added <a class="link-primary" href="album.html?id=' + encodeURIComponent(based.discogs_release_id) + '">' + escapeHtml(based.title) + '</a> by ' + escapeHtml(based.artist) +
+						'</div>' +
+						'<div class="row g-0">' +
+							'<div class="col-4 col-md-3 col-lg-2">' +
+								'<div class="ratio ratio-1x1">' +
+									'<img class="object-fit-cover bg-body-secondary" src="' + escapeHtml(s.thumb || PLACEHOLDER) + '" alt="' + escapeHtml(s.title) + ' cover">' +
+								'</div>' +
+							'</div>' +
+						'<div class="col">' +
+							'<div class="card-body">' +
+								'<h4 class="card-title h5">' +
+									'<a class="text-reset text-decoration-none" href="album.html?id=' + encodeURIComponent(s.discogs_release_id) + '">' + escapeHtml(s.title) + '</a>' +
+								'</h4>' +
+								'<p class="card-text text-body-secondary">' + escapeHtml(s.artist) + (s.release_year ? ' (' + escapeHtml(s.release_year) + ')' : '') + '</p>' +
+								'<p class="small text-body-secondary mb-1">Shared with your album:</p>' +
+								'<div class="mb-2">' + badges + '</div>' +
+								'<a class="btn btn-bg-dark btn-sm" href="album.html?id=' + encodeURIComponent(s.discogs_release_id) + '">View Album</a>' +
+								'</div>' +
+							'</div>' +
+						'</div>' +
+					'</div>';
+
+
 			};
 
 			request.send();
@@ -116,27 +139,32 @@
 
 <body>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+	
 	<nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <a class="navbar-brand" href="#">AuxTalks</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-l>
-                        <span class="navbar-toggler-icon"></span>
-                </button>
-        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                        <a class="nav-item nav-link active" href="home.html">Home <span class="sr-only">(current)</span></a>
-                        <a class="nav-item nav-link" href="search.html">Search</a>
-                        <a class="nav-item nav-link" href="profile.html">Profile</a>
-                        <a class="nav-item nav-link" href="discussions.html">Discussions</a>
-                </div>
-        </div>
-        </nav>
+		<div class="container-fluid">
+			<a class="navbar-brand" href="home.html">AuxTalks</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle>
+				<span class="navbar-toggler-icon"></span>
+			</button>
+				<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+				<div class="navbar-nav">
+					<a class="nav-item nav-link active" href="home.html">Home</a>
+					<a class="nav-item nav-link" href="search.html">Search</a>
+					<a class="nav-item nav-link" href="profile.html">Profile</a> 
+					<a class="nav-item nav-link" href="discussions.html">Discussions</a>
+				</div>
+				<button class="btn btn-outline-secondary ms-lg-auto mt-2 mt-lg-0" onclick="logout()">Logout</button> 
+			</div>
+		</div>
+	</nav>
 
-	<a>Home</a>
-	<button class="btn"  onclick="logout()">Logout</button>
-	<h2 id="welcome">Loading session...</h2>
-	<div>
-		<h3>Suggested For You</h3>
-		<div id="suggestion">Loading suggestion...</div>
+
+	<div class-"container py-4">
+		<h2 id="welcome">Loading session...</h2>
+		<div>
+			<h3 class="hb mb-3">Suggested For You</h3>
+			<div id="suggestion" class="text-body-secondary">Loading suggestion...</div>
+		</div>
 	</div>
 </body>
 

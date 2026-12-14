@@ -1,127 +1,165 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 	
-    <title>AuxTalks - View Album</title>
-    <style>
-        /* styles.css centers every form at 300px with a big margin; keep this one in the page flow */
-        .review-form {
-            width: auto;
-            max-width: 600px;
-            margin: 15px 0;
-        }
-        .review-form label { display: block; margin-top: 10px; font-weight: bold; }
-        .review-form select,
-        .review-form textarea { width: 100%; padding: 6px; box-sizing: border-box; margin-top: 4px; }
-        .review-form button { margin-top: 12px; }
-        .review-card {
-            background: white;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            padding: 10px 14px;
-            margin-bottom: 10px;
-            max-width: 600px;
-        }
-        .review-card small { color: #777; margin-left: 8px; }
-        .review-card p { margin: 6px 0 0; white-space: pre-wrap; }
-    </style>
+	<title>AuxTalks - View Album</title>
 </head>
 
 <body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-    <!-- Navbar -->
-    <p><a href="search.html">&larr; Back to Search</a></p>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 
-    <div class="container">
-        <div id="loadingStatus">Loading album details...</div>
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="home.html">AuxTalks</a>
+			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+				<div class="navbar-nav">
+					<a class="nav-item nav-link" href="home.html">Home</a>
+					<a class="nav-item nav-link" href="search.html">Search</a>
+					<a class="nav-item nav-link" href="profile.html">Profile</a>
+					<a class="nav-item nav-link" href="discussions.html">Discussions</a>
+				</div>
+				<button class="btn btn-outline-secondary ms-lg-auto mt-2 mt-lg-0" onclick="logout()">Logout</button>
+			</div>
+		</div>
+	</nav>
 
-        <div id="albumView" style="display: none;">
-            <h1 id="title"></h1>
-            <h3 id="artist"></h3>    
-                <p>Year:<span id="year"></span> | <strong>Format:</strong> <span id="format"></span></p>
-                <div class="collection-box">
-                    <h3>Add to My Collection</h3>
-                    <label for="conditionGrade">Media Condition:</label>
-                    <select id="conditionGrade">
-                        <option value="M">Mint</option>
-                        <option value="NM">Near Mint</option>
-                        <option value="VG+">Very Good +</option>
-                        <option value="VG">Very Good</option>
-                        <option value="G+">Good +</option>
-                        <option value="G">Good</option>
-                        <option value="F">Fair</option>
-                        <option value="P">Poor</option>
-                    </select>
+	<div class="container py-4">
+		<p><a href="search.html">&larr; Back to Search</a></p>
 
-                    <label for="sleeveCondition">Sleeve condition:</label>
-                    <select id="sleeveCondition">
-                         <option value="M">Mint</option>
-                        <option value="NM">Near Mint</option>
-                        <option value="VG+">Very Good +</option>
-                        <option value="VG">Very Good</option>
-                        <option value="G+">Good +</option>
-                        <option value="G">Good</option>
-                        <option value="F">Fair</option>
-                        <option value="P">Poor</option>
-                    </select>
-                    
-                    <label for="collectionNotes">Notes:</label>
-                    <input type="text" id="collectionNotes" maxLength="255" placeholder="e.g. first pressing, signed copy">
-                    
-                    <button id="buttonCollection">Add to Collection</button>
-                </div>
+		<div id="loadingStatus">Loading album details...</div>
 
-            <p id="collectionMsg"></p>
+		<div id="albumView" class="d-none">
+	
+		<div class="row g-4 mb-4">
+                	<div class="col-6 col-sm-4 col-lg-3">
+				<div class="ratio ratio-1x1 overflow-hidden">
+					<img id="cover" class="object-fit-cover bg-body-secondary" alt="Album cover">
+				</div>
+			</div>
+			<div class="col-12 col-sm-8 col-lg-9">
+				<h1 id="title" class="h2"></h1>
+				<h2 id="artist" class="h5 text-body-secondary"></h2>
+				<p class="mb-2">
+					<span id="year"></span>
+					<span class="text-body-secondary">-</span>
+					<span id="format" class="badge text-bg-secondary"></span>
+				</p>
+				<div id="tags"></div>
+			</div>
+		</div>
 
-            <h2>Tracklist</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Track #</th>
-                        <th>Title</th>
-                        <th>Length</th>
-                    </tr>
-                </thead>
-                <tbody id="tracklistTable"></tbody>
-            </table>
+		<div class="row g-4">
+			<div class="col-lg-7">
+				<h2 class="h4">Tracklist</h2>
+				<div class="table-responsive">
+					<table class="table table-striped align-middle">
+						<thead>
+							<tr>
+								<th scope="col">Track #</th>
+								<th scope="col">Title</th>
+								<th scope="col">Length</th>
+							</tr>
+						</thead>
+						<tbody id="tracklistTable"></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 
-            <!-- Reviews -->
-            <hr>
-            <h2 id="reviewsSection">Reviews</h2>
-            <p id="reviewSummary"></p>
+		<div class="col-lg-5">
+			<div class="card">
+				<div class="card-body">
+					<h2 class="h5 card-title">Add to My Collection</h2>
+					<div class="mb-3">
+						<label for="conditionGrade" class="form-label">Media Condition:</label>
+						<select id="conditionGrade" class="form-select">
+							<option value="M">Mint</option>
+							<option value="NM">Near Mint</option>
+							<option value="VG+">Very Good +</option>
+							<option value="VG">Very Good</option>
+							<option value="G+">Good +</option>
+							<option value="G">Good</option>
+							<option value="F">Fair</option>
+							<option value="P">Poor</option>
+						</select>
+					</div>
+					<div class="mb-3">
+						<label for="sleeveCondition" class="form-label">Sleeve condition:</label>
+						<select id="sleeveCondition" class="form-select">
+							<option value="M">Mint</option>
+							<option value="NM">Near Mint</option>
+							<option value="VG+">Very Good +</option>
+							<option value="VG">Very Good</option>
+							<option value="G+">Good +</option>
+							<option value="G">Good</option>
+							<option value="F">Fair</option>
+							<option value="P">Poor</option>
+						</select>
+					</div>
+					<div class="mb-3">
+						<label class="form-label" for="collectionNotes">Notes:</label>
+						<input class="form-control" type="text" id="collectionNotes" maxLength="255" placeholder="e.g. first pressing, signed copy">
+					</div>
+					<button class="btn btn-dark" id="buttonCollection">Add to Collection</button>
+					<p id="collectionMsg" class="mt-3 mb-0"></p>
+				</div>
+			</div>
+		</div>
 
-            <form id="reviewForm" class="review-form">
-                <h3>Write a Review</h3>
-                <label for="rating">Rating:</label>
-                <select id="rating">
-                    <option value="5.0">5.0 ⭐⭐⭐⭐⭐</option>
-                    <option value="4.0" selected>4.0 ⭐⭐⭐⭐</option>
-                    <option value="3.0">3.0 ⭐⭐⭐</option>
-                    <option value="2.0">2.0 ⭐⭐</option>
-                    <option value="1.0">1.0 ⭐</option>
-                </select>
+		<!-- Reviews -->
+		<hr class="my-4">
+		<h2 id="reviewsSection" class="h4">Reviews</h2>
+		<p id="reviewSummary" class="text-body-secondary"></p>
 
-                <label for="reviewFormat">Format Reviewed:</label>
-                <select id="reviewFormat">
-                    <option value="Vinyl">Vinyl</option>
-                    <option value="CD">CD</option>
-                    <option value="Cassette">Cassette</option>
-                    <option value="Digital">Digital</option>
-                </select>
+		<div class="row g-4">
+			<div class="col-lg-7">
+				<div id="reviewsList">Loading reviews...</div>
+			</div>
 
-                <label for="reviewText">Review:</label>
-                <textarea id="reviewText" rows="5" placeholder="What did you think of the production, tracks, and packaging?" required></textarea>
+			<div class="col-lg-5">
+				<form id="reviewForm" class="card">
+					<div class="card-body">
+						<h3 class="h5 card-title">Write a Review</h3>
 
-                <button type="submit">Post Review</button>
-                <p id="reviewStatus"></p>
-            </form>
+						<div class="mb-3">
+							<label for="rating" class="form-label">Rating:</label>
+							<select id="rating" class="form-select">
+								<option value="5.0">5.0 ⭐⭐⭐⭐⭐</option>
+								<option value="4.0" selected>4.0 ⭐⭐⭐⭐</option>
+								<option value="3.0">3.0 ⭐⭐⭐</option>
+								<option value="2.0">2.0 ⭐⭐</option>
+								<option value="1.0">1.0 ⭐</option>
+							</select>
+						</div>
 
-            <div id="reviewsList">Loading reviews...</div>
-        </div>
-    </div>
+						<div class="mb-3">
+							<label for="reviewFormat" class="form-label">Format Reviewed:</label>
+							<select id="reviewFormat" class="form-select">
+								<option value="Vinyl">Vinyl</option>
+								<option value="CD">CD</option>
+								<option value="Cassette">Cassette</option>
+								<option value="Digital">Digital</option>
+							</select>
+						</div>
+
+						<div class="mb-3">
+							<label for="reviewText" class="form-label">Review:</label>
+							<textarea id="reviewText" class="form-control" rows="5" placeholder="What did you think of the production, tracks, and packaging?" required></textarea>
+						</div>
+
+						<button class="btn btn-dark" type="submit">Post Review</button>
+						<p id="reviewStatus" class="mt-3 mb-0"></p>
+					</div>
+				</form>	
+			</div>
+		</div>
+	</div>
 
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -133,6 +171,19 @@
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[c]));
         }
+
+
+	function logout() {
+		var request = new XMLHttpRequest();
+		request.open("POST", "login.php", true);
+		request.setRequestHeader("Content-Type", "application/json");
+		request.onreadystatechange = function () {
+			if (request.readyState === 4) window.location.href = "login.html";
+		};
+		request.send(JSON.stringify({ type: "logout" }));
+	}
+
+	const PLACEHOLDER = "assets/Logo.png";
 
         if (!releaseId || releaseId === '0') {
             document.getElementById('loadingStatus').innerText = 'Error: No album ID provided.';
@@ -151,13 +202,29 @@
                     if (res.status === 'success' && res.data) {
                         album = res.data;
 
-                        document.getElementById('loadingStatus').style.display = 'none';
-                        document.getElementById('albumView').style.display = 'block';
+                        document.getElementById('loadingStatus').classList.add('d-none');
+                        document.getElementById('albumView').classList.remove('d-none');
 
                         document.getElementById('title').innerText = album.title || 'Unknown Title';
                         document.getElementById('artist').innerText = album.artist || 'Unknown Artist';
                         document.getElementById('year').innerText = album.release_year || 'N/A';
                         document.getElementById('format').innerText = album.format_summary || 'Standard';
+
+
+			// Cover 
+			const cover = document.getElementById('cover');
+			cover.className = (album.thumb ? 'object-fit-cover' : 'object-fit-contain p-4') + ' bg-body-secondary';
+			cover.alt = (album.title || 'Album') + ' cover';
+			cover.onerror = () => { cover.onerror = null; cover.src = PLACEHOLDER; };
+			cover.src = album.thumb || PLACEHOLDER;
+
+			// Genre and Style badges
+			const genres = Array.isArray(album.genres) ? album.genres : [];
+			const styles = Array.isArray(album.styles) ? album.styles : [];
+			document.getElementById('tags').innerHTML =
+			    genres.map(g => `<span class="badge text-bg-dark me-1 mb-1">Genre: ${escapeHtml(g)}</span>`).join('') +
+			    styles.map(s => `<span class="badge text-bg-dark me-1 mb-1">Style: ${escapeHtml(s)}</span>`).join('');	
+
 
                         fetchReviews();
 
@@ -216,6 +283,7 @@
                     msg.innerText = 'Could not add to collection.';
                 });
         };
+
         // Reviews: load the list
         function fetchReviews() {
             const container = document.getElementById('reviewsList');
@@ -232,12 +300,18 @@
                     const avg = reviews.reduce((s, r) => s + parseFloat(r.rating || 0), 0) / reviews.length;
                     summary.innerHTML = `Average rating: <strong>${avg.toFixed(1)}/5.0</strong> from ${reviews.length} review${reviews.length === 1 ? '' : 's'}`;
                     container.innerHTML = reviews.map(r => `
-                        <div class="review-card">
-                            <strong>@${escapeHtml(r.user)}</strong> rated it <strong>${escapeHtml(r.rating)}/5.0</strong>
-                            (${escapeHtml(r.physical_format || 'Vinyl')})
-                            <small>${escapeHtml(r.created_at)}</small>
-                            <p>${r.review_text ? escapeHtml(r.review_text) : '<em>No review text provided.</em>'}</p>
-                        </div>
+			<div class="card mb-3 shadow-sm">
+				 <div class="card-body">
+					<div class="d-flex justify-content-between flex-wrap gap-1">
+						<span>
+	                                        	<strong>@${escapeHtml(r.user)}</strong> rated it <strong>${escapeHtml(r.rating)}/5.0</strong>
+							<span class="badge text-bg-dark ms-1">${escapeHtml(r.physical_format || 'Vinyl')}</span>
+						</span>
+						<small class="text-body-secondary">${escapeHtml(r.created_at)}</small>
+					</div>
+					<p class="card-text mt-2 mb-0">${r.review_text ? escapeHtml(r.review_text).replace(/\n/g, '<br>') : '<em>No review text provided.</em>'}</p>
+				</div>
+			</div>
                     `).join('');
                 })
                 .catch(() => { container.innerHTML = '<p>Could not load reviews.</p>'; });
@@ -269,6 +343,8 @@
                     status.innerText = 'Could not post review (server error).';
                 });
         };
+
+	
 
         // Session check (login.php is in the same folder)
         function checkSession() {

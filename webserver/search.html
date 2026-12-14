@@ -1,118 +1,146 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>AuxTalks - Search</title>
+	<meta charset="UTF-8">
+	<title>AuxTalks - Search</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-	
-    <style>
-        .album-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 15px;
-            padding: 10px;
-            border-bottom: 1px solid #ddd;
-        }
-        .album-item img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-    </style>
 </head>
+
 <body>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-    <h1>Search Albums</h1>
-    <p><a href="../home.html">&larr; Back to Dashboard</a></p>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    
+	<nav class="navbar navbar-expand-lg navbar-light bg-light">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="home.html">AuxTalks</a>
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+			<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+				<div class="navbar-nav">
+					<a class="nav-item nav-link" href="home.html">Home</a>
+					<a class="nav-item nav-link active" href="search.html">Search</a>
+					<a class="nav-item nav-link" href="profile.html">Profile</a>
+					<a class="nav-item nav-link" href="discussions.html">Discussions</a>
+				</div>
+				<button class="btn btn-outline-secondary ms-lg-auto mt-2 mt-lg-0" onclick="logout()">Logout</button>
+			</div>
+		</div>
+	</nav>
 
-    <form onsubmit="searchAlbum(event)">
-        <input type="text" id="album" placeholder="Enter artist or album name" required>
-        <button type="submit">Search</button>
-    </form>
 
-    <p id="message"></p>
-    <div id="results"></div>
+	<div class="container py-4">
+	        <h1>Search Albums</h1>
+	        <p><a href="../home.html">&larr; Back to Dashboard</a></p>
 
-    <script>
-        function searchAlbum(event) {
-            event.preventDefault();
+	        <form onsubmit="searchAlbum(event)">
+	            <input type="text" id="album" placeholder="Enter artist or album name" required>
+	            <button type="submit">Search</button>
+	        </form>
 
-            var queryVal = document.getElementById("album").value.trim();
-            if (!queryVal) return;
+	        <p id="message"></p>
+	        <div id="results" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4"></div>
+	</div>
 
-            var message = document.getElementById("message");
-            var results = document.getElementById("results");
+	<script>
+		function searchAlbum(event) {
+			event.preventDefault();
 
-            message.textContent = "Searching...";
-            results.replaceChildren();
+			var queryVal = document.getElementById("album").value.trim();
+			if (!queryVal) return;
 
-            var data = { query: queryVal };
-            var request = new XMLHttpRequest();
+			var message = document.getElementById("message");
+			var results = document.getElementById("results");
 
-            request.open("POST", "search.php", true);
-            request.setRequestHeader("Content-Type", "application/json");
+			message.textContent = "Searching...";
+			results.replaceChildren();
 
-            request.onreadystatechange = function() {
-                if (request.readyState === 4) {
-                    if (request.status !== 200) {
-                        message.textContent = "Search failed (HTTP " + request.status + ").";
-                        return;
-                    }
+			var data = { query: queryVal };
+			var request = new XMLHttpRequest();
 
-                    try {
-                        var res = JSON.parse(request.responseText);
+			request.open("POST", "search.php", true);
+			request.setRequestHeader("Content-Type", "application/json");
 
-                        if (res.status !== "success") {
-                            message.textContent = res.message || "Search failed.";
-                            return;
-                        }
+			request.onreadystatechange = function() {
+				if (request.readyState === 4) {
+					if (request.status !== 200) {
+						message.textContent = "Search failed (HTTP " + request.status + ").";
+						return;
+					}
 
-                        // Support both formats: res.results or res.data.results
-                        var albums = res.results || (res.data && res.data.results) || [];
+					try {
+						var res = JSON.parse(request.responseText);
 
-                        if (albums.length === 0) {
-                            message.textContent = "No albums found.";
-                            return;
-                        }
+						if (res.status !== "success") {
+							message.textContent = res.message || "Search failed.";
+							return;
+						}
 
-                        message.textContent = "";
+						// Support both formats: res.results or res.data.results
+						var albums = res.results || (res.data && res.data.results) || [];
 
-                        albums.forEach(function(album) {
-                            var releaseId = album.discogs_release_id || album.id || 0;
-                            var coverImg = album.thumb || album.cover_image || "https://via.placeholder.com/100x100?text=No+Cover";
-                            var year = album.year || album.release_year || "Unknown Year";
-                            var format = album.format || album.format_summary || "Standard";
+						if (albums.length === 0) {
+							message.textContent = "No albums found.";
+							return;
+						}
 
-                            var card = document.createElement("div");
-                            card.className = "album-item";
+						message.textContent = "";
 
-                            card.innerHTML = 
-                                '<img src="' + coverImg + '" alt="cover" />' +
-                                '<div class="result-info">' +
-                                    '<h3><a href="album.html?id=' + releaseId + '">' + (album.title || "Unknown Title") + '</a></h3>' +
-                                    '<p>Year: ' + year + '</p>' +
-                                    '<p>Format: ' + format + '</p>' +
-                                '</div>' +
-                                '<div>' +
-                                    '<button class="btn-view" onclick="window.location.href=\'album.html?id=' + releaseId + '\'">View Album</button>' +
-                                '</div>';
+						albums.forEach(function(album) {
+							var releaseId = album.discogs_release_id || album.id || 0;
+							var coverImg = album.thumb || album.cover_image || "https://via.placeholder.com/100x100?text=No+Cover";
+							var year = album.year || album.release_year || "Unknown Year";
+							var format = album.format || album.format_summary || "Standard";
 
-                            results.appendChild(card);
-                        });
+							var card = document.createElement("div");
 
-                    } catch (error) {
-                        console.error("Parse or render error:", error, request.responseText);
-                        message.textContent = "Invalid server response.";
-                    }
-                }
-            };
+							card.className = "col";
 
-            request.send(JSON.stringify(data));
-        }
+							card.innerHTML =
+								'<div class="card h-100 shadow-sm">' +
+									'<div class="ratio ratio-1x1">' +
+										'<img class="card-img-top object-fit-cover" src="' + coverImg + '" alt="cover">' +
+									'</div>' +
+									'<div class="card-body">' +
+										'<h5 class="card-title h6">' +
+											'<a class="stretched-link text-reset text-decoration-none" href="album.html?id=' + releaseId + '">' + (album.title || "Unknown Title") + '</a>' +
+										'</h5>' +
+										'<p class="card-text small text-body-secondary mb-1">' + year + '</p>' +
+										'<span class="badge text-bg-secondary">' + format + '</span>' +
+									'</div>' +
+								'</div>';
 
+						results.appendChild(card);
+						});
+
+					} catch (error) {
+						console.error("Parse or render error:", error, request.responseText);
+						message.textContent = "Invalid server response.";
+					}
+				}
+			};
+
+			request.send(JSON.stringify(data));
+		}
+
+		
+		function logout() {
+                         console.log("function successfully called");
+                         var request = new XMLHttpRequest();
+                         request.open("POST", "login.php", true);
+                         request.setRequestHeader("Content-Type", "application/json");
+
+                         request.onreadystatechange = function () {
+                                 if (request.readyState === 4) {
+                                         window.location.href = "login.html";
+                                 }
+                         };
+
+                         request.send(JSON.stringify({ type: "logout" }));
+                 }
+
+
+		// Session
 		function checkSession() {
 			var request = new XMLHttpRequest();
 			request.open("POST", "login.php", true);
@@ -129,12 +157,12 @@
 					}
 				}
 			};
-			
+
 			request.send(JSON.stringify({type: "validate_session"}));
 		}
 
 		window.onload = checkSession;
-    </script>
+	</script>
 
 </body>
 </html>
