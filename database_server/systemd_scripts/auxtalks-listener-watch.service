@@ -1,0 +1,6 @@
+[Unit]
+Description=Restarts AuxTalks RabbitMQ listener
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart auxtalks-listener.service

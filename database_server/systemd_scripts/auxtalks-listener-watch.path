@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch AuxTalks PHP files for any changes
+
+[Path]
+PathModified=/home/alan/git/rabbitmqphp_example/database_server/testRabbitMQServer.php
+
+[Install]
+WantedBy=multi-user.target

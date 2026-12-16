@@ -1,0 +1,14 @@
+[Unit]
+Description=Auxtalks RabbitMQ PHP listener
+After=rabbitmq-server.service
+
+[Service]
+Type=simple
+User=alan
+WorkingDirectory=/home/alan/git/rabbitmqphp_example/database_server
+ExecStart=/usr/bin/php /home/alan/git/rabbitmqphp_example/database_server/testRabbitMQServer.php
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
