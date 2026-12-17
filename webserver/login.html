@@ -68,25 +68,27 @@
     </script>
 </head>
 
-<body>
+<body class="d-flex align-items-center py-4">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     
     <h2>Login</h2>
 
     <form onsubmit="sendLogin(event)">
-        <label>Username</label>
-        <input type="text" id="uname" required><br><br>
-
-        <label>Password</label>
-        <input type="password" id="password"><br><br>
-
-        <button type="submit">Submit</button>
+	<div class="mb-3">
+	        <label for="uname" class="form-label">Username</label>
+	        <input type="text" class="form-control" id="uname" required><br><br>
+	</div>
+	<div class="mb-3">
+	        <label for="password" class="form-label">Password</label>
+	        <input type="password" class="form-control" id="password"><br><br>
+	</div>
+        <button type="submit" class="btn btn-dark">Submit</button>
+	 <p>Need to register? <a href="index.html">Click here</a></p>
     </form>
-
-    <p>Need to register? <a href="index.html">Click here</a></p>
 </body>
 
 
 
 
 </html>
+>
