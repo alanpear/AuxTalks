@@ -9,4 +9,5 @@
 bundles/
 staging/
 vendor/
+*.save
 
