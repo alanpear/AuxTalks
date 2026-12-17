@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>AuxTalks - Marketplace</title>
+
+    <style>
+        .marketplace-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            max-width: 600px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p><a href="search.html">Back to Search</a></p>
+
+    <h1>AuxTalks Marketplace</h1>
+
+    <p id="marketplaceStatus">Loading marketplace...</p>
+
+    <div id="marketplaceList"></div>
+
+    <script>
+
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
+        }
+
+        function loadMarketplace() {
+
+            const container = document.getElementById('marketplaceList');
+            const status = document.getElementById('marketplaceStatus');
+
+            fetch('marketplace_actions.php?action=get_marketplace_items')
+                .then(r => r.json())
+                .then(res => {
+
+                    console.log(res);
+
+                    if (res.status !== 'success') {
+                        status.innerText =
+                            res.message || 'Could not load marketplace.';
+                        return;
+                    }
+
+                    const items = res.data;
+
+                    container.innerHTML = '';
+
+                    if (!Array.isArray(items) || items.length === 0) {
+                        status.innerText =
+                            'No albums listed in the marketplace.';
+                        return;
+                    }
+
+                    status.innerText = '';
+
+                    items.forEach(album => {
+
+                        const item = document.createElement('div');
+
+                        item.className = 'marketplace-item';
+
+                        item.innerHTML = `
+                            <h2>${escapeHtml(album.title || 'Unknown Title')}</h2>
+
+                            <p>Artist: ${escapeHtml(album.artist || 'Unknown Artist')}</p>
+
+                            <p>Year: ${escapeHtml(album.release_year || 'N/A')}</p>
+
+                            <p>Format: ${escapeHtml(album.format_summary || 'Unknown')}</p>
+
+                            <p>Listing ID: ${escapeHtml(album.listing_id)}</p>
+
+                            <p>Release ID: ${escapeHtml(album.discogs_release_id)}</p>
+
+                            <a href="album.html?id=${encodeURIComponent(album.discogs_release_id)}">
+                                View Album Details
+                            </a>
+
+                            <button onclick="buyMarketplaceItem(${Number(album.listing_id)})">
+                                Buy
+                            </button>
+                        `;
+
+                        container.appendChild(item);
+
+                    });
+
+                })
+                .catch(error => {
+                    console.error(error);
+                    status.innerText = 'Could not load marketplace.';
+                });
+
+        }
+
+        function buyMarketplaceItem(listingId) {
+
+            if (!confirm('Do you want to buy this album?')) {
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append('action', 'buy_marketplace_item');
+            formData.append('listing_id', listingId);
+
+            fetch('marketplace_actions.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(r => r.json())
+            .then(res => {
+
+                if (res.status === 'success') {
+                    alert(res.message);
+                    loadMarketplace();
+                } else {
+                    alert(res.message || 'Could not purchase album.');
+                }
+
+            })
+            .catch(error => {
+                console.error(error);
+                alert('Could not purchase album.');
+            });
+        }
+
+        loadMarketplace();
+
+    </script>
+
+</body>
+</html>

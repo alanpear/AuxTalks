@@ -107,7 +107,9 @@
 						<input class="form-control" type="text" id="collectionNotes" maxLength="255" placeholder="e.g. first pressing, signed copy">
 					</div>
 					<button class="btn btn-dark" id="buttonCollection">Add to Collection</button>
+                    <button class="btn btn-dark" id="buttonMarketplace">Sell on Marketplace</button>
 					<p id="collectionMsg" class="mt-3 mb-0"></p>
+					<p id="marketplaceMsg" class="mt-3 mb-0"></p>
 				</div>
 			</div>
 		</div>
@@ -283,6 +285,39 @@
                     msg.innerText = 'Could not add to collection.';
                 });
         };
+
+		document.getElementById('buttonMarketplace').onclick = () => {
+
+			const formData = new FormData();
+
+			formData.append('action', 'add_marketplace_item');
+			formData.append('discogs_release_id', releaseId);
+
+			const msg = document.getElementById('marketplaceMsg');
+
+			fetch('marketplace_actions.php', {
+				method: 'POST',
+				body: formData
+			})
+			.then(r => r.json())
+			.then(res => {
+
+				msg.style.color =
+					res.status === 'success' ? 'green' : 'red';
+
+				msg.innerText = res.message ||
+					(res.status === 'success'
+						? 'Added to marketplace.'
+						: 'Could not add to marketplace.');
+
+			})
+			.catch(() => {
+
+				msg.style.color = 'red';
+				msg.innerText = 'Could not add to marketplace.';
+
+			});
+		};
 
         // Reviews: load the list
         function fetchReviews() {
